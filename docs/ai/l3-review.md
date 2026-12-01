@@ -10,4 +10,4 @@ Reviewers: PatinyaNarathong and Houngsakoun. Checked against docs/intent/movie-f
 
 Kept: C1 ที่บอกว่าเลือก PG แล้วไม่เห็นหนัง G เพราะเป็นคำถามที่ต้องถามลูกค้าจริง
 Counts: แก้ 2 ตัด 1 เก็บ 1
-Customer proxy: <ใครยืนยันบัตรทั้งสามใบ เมื่อใด>
+Customer proxy: ใช้คำตอบของ customer proxy ใน Lab L3 หน้า 10 ยืนยันบัตรทั้งสามใบ 2026-12-01
