@@ -19,7 +19,7 @@ public final class ReleasePolicy {
 
   private ReleasePolicy() {}
 
-   /**
+  /**
    * Tells whether a movie released on this date must carry a rating.
    *
    * @param releaseDate the release date of the movie
