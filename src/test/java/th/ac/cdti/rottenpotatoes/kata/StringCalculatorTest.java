@@ -32,7 +32,11 @@ class StringCalculatorTest {
   void newlineSeparatesNumbersToo() {  
     assertThat(StringCalculator.add("1\n2,3")).isEqualTo(6);
   }
-
-  // TODO 5.6 negativesAreRejectedWithTheList: "1,-2,-3" throws IllegalArgumentException
-  //     with the message "negatives not allowed: -2, -3"
+  
+  @Test 
+  void negativesAreRejectedWithTheList() {
+    assertThatThrownBy(() -> StringCalculator.add("1,-2,-3"))
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessageContaining("negatives not allowed: -2, -3");
+  }
 }
