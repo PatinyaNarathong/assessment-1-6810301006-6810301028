@@ -3,9 +3,12 @@ package th.ac.cdti.rottenpotatoes.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.catchThrowable;
 
 import java.time.LocalDate;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class MovieTest {
   @Test
@@ -65,5 +68,17 @@ class MovieTest {
     Movie movie = new Movie("Psycho", Rating.PG, null,
         LocalDate.of(1930, 1, 1));
     assertThat(movie.description()).isEmpty();
+  }
+  
+  /** Release-year boundary of Movie as a table: the exception a release date causes, or null. */
+  @ParameterizedTest(name = "released {0} -> {1}")
+  @CsvSource(delimiter = '|', value = {
+      "1929-12-31 | java.lang.IllegalArgumentException: release year must be 1930 or later",
+      "1930-01-01 | null",
+      "1930-12-31 | null"
+  })
+  void releaseYearBoundary(LocalDate releaseDate, String outcome) {
+    Throwable thrown = catchThrowable(() -> new Movie("Boundary", Rating.G, "", releaseDate));
+    assertThat(String.valueOf(thrown)).isEqualTo(outcome);
   }
 }
