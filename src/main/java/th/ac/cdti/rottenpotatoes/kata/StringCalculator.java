@@ -12,8 +12,12 @@ public final class StringCalculator {
     } else if (numbers.equals("1")) {
       return 1;
     } else if (numbers.contains(",")) {
-      String[] parts = numbers.split(",");
-      return Integer.parseInt(parts[0]) + Integer.parseInt(parts[1]);
+      int total = 0;
+      for (String number : numbers.split(",")) {
+        total += Integer.parseInt(number);
+      }
+      return total;
+      
     }
     
     return 0;
