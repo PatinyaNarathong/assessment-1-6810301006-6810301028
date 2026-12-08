@@ -13,7 +13,7 @@ public final class StringCalculator {
       return 1;
     } else if (numbers.contains(",")) {
       int total = 0;
-      for (String number : numbers.split(",")) {
+      for (String number : numbers.split(",|\n")) {
         total += Integer.parseInt(number);
       }
       return total;
