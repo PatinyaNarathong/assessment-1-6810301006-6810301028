@@ -19,8 +19,10 @@ class StringCalculatorTest {
   }
 
 
-  // TODO 5.3 twoNumbersAreSummed: "1,2" gives 3
-
+  @Test
+  void twoNumbersAreSummed() {
+    assertThat(StringCalculator.add("1,2")).isEqualTo(3);
+  }
   // TODO 5.4 manyNumbersAreSummed: "1,2,3,4" gives 10
 
   // TODO 5.5 newlineSeparatesNumbersToo: "1\n2,3" gives 6

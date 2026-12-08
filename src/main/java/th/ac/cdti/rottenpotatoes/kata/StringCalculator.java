@@ -11,7 +11,11 @@ public final class StringCalculator {
       return 0;
     } else if (numbers.equals("1")) {
       return 1;
+    } else if (numbers.contains(",")) {
+      String[] parts = numbers.split(",");
+      return Integer.parseInt(parts[0]) + Integer.parseInt(parts[1]);
     }
+    
     return 0;
   }
 
