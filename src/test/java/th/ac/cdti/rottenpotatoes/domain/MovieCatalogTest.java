@@ -70,11 +70,41 @@ class MovieCatalogTest {
         .extracting(Movie::title)
         .containsExactly("The Terminator", "When Harry Met Sally");
   }
+  
 
   @Test
-  void findByRatingWithNullReturnsAllMovies() {
-    List<Movie> result = catalog.findByRating(null);
+  void findByRatingResultIsUnmodifiable() {
+    List<Movie> result = catalog.findByRating(Rating.R);
+    Movie intruder = new Movie("Alien", Rating.R, "", LocalDate.of(1979, 5, 25));
+    assertThatThrownBy(() -> result.add(intruder))
+        .isInstanceOf(UnsupportedOperationException.class);
 
-    assertThat(result).hasSize(5);
+    //  result.add(intruder) ต้อง throw UnsupportedOperationException
+  }
+
+  @Test
+  void findByRatingRejectsNull() {
+    assertThatThrownBy(() -> catalog.findByRating(null))
+        .isInstanceOf(NullPointerException.class)
+        .hasMessageContaining("rating");
+     
+    //  findByRating(null) ต้อง throw NullPointerException ที่ข้อความมีคำว่า rating
+    // ใช้ hasMessageContaining
+  }
+
+  @Test
+  void findByRatingKeepsCatalogueOrder() {
+    List<Movie> result = catalog.findByRating(Rating.PG13);
+    assertThat(result).extracting(Movie::title)
+        .containsExactly("The Help", "Chocolat");
+
+    //  findByRating(<rating ที่มี 2 เรื่อง>) ต้องคืนชื่อเรื่องตามลำดับของ catalogue
+  }
+
+  @Test
+  void findByRatingIsEmptyWhenNoMovieHasTheRating() {
+    List<Movie> result = catalog.findByRating(Rating.NC17);
+    assertThat(result).isEmpty();
+    // findByRating(<rating ที่ไม่มีภาพยนตร์>) ต้องคืน list ว่าง
   }
 }
