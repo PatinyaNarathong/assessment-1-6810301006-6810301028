@@ -2,6 +2,7 @@ package th.ac.cdti.rottenpotatoes.domain;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
@@ -44,7 +45,11 @@ public final class MovieCatalog {
     }
   }
 
-  /** Returns the movies with the given rating, sorted in natural order. */
+  /**
+   * Returns the movies with the given rating, sorted in natural order.
+   *
+   * @see #findByRating(Rating)
+   */
   public List<Movie> byRating(Rating rating) {
     return movies.stream()
         .filter(movie -> movie.rating() == rating)
@@ -82,9 +87,14 @@ public final class MovieCatalog {
    * @param rating the rating to match
    * @return an unmodifiable list of the matching movies in catalogue order, empty when none
    * @throws NullPointerException if {@code rating} is {@code null}
+   * @see #byRating(Rating)
    */
   public List<Movie> findByRating(Rating rating) {
-    throw new UnsupportedOperationException("A1: not implemented yet, see the Javadoc contract");
+    Objects.requireNonNull(rating, "rating");
+    return movies.stream()
+        .filter(movie -> movie.rating() == rating)
+        .toList();
+    //  กรองแบบ byRating (.filter แล้ว .toList() ซึ่งคืน list ที่แก้ไขไม่ได้) แต่ไม่เรียงใหม่
   }
 
   /** Finds a movie by title, ignoring case. */
